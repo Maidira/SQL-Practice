@@ -209,15 +209,31 @@ WHERE
 -- Show unique birth years from patients and order them by ascending.
 -- =====================================================
 
+select
+	distinct YEAR(birth_date) AS birth_year
+FROM
+	patients 
+ORDER BY
+    birth_year ASC;
 
 
+-- =====================================================
+-- Show unique first names from the patients table which only occurs once in the list.
+-- =====================================================
+
+select
+	first_name
+FROM
+	patients 
+group bY
+    first_name
+having
+	count(first_name) = 1;
 
 
-
-
-
-
-
+-- =====================================================
+-- Show patient_id and first_name from patients where their first_name start and ends with 's' and is at least 6 characters long.
+-- =====================================================
 
 
 
