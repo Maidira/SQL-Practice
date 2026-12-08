@@ -73,34 +73,98 @@ FROM
 -- Show first name, last name, and the full province name of each patient.
 -- =====================================================
 
+select
+	p.first_name,
+    p.last_name,
+ 	pro.province_name
+FROM
+	patients p 
+JOIn
+	province_names pro ON p.province_id = pro.province_id;
+
+
+-- =====================================================
+-- Show how many patients have a birth_date with 2010 as the birth year.
+-- =====================================================
+
+select
+	COUNT(distinct patient_id) AS total_patients
+FROM
+	patients 
+WHERE
+	YEAR(birth_date) = 2010;
 
 
 
+-- =====================================================
+-- Show the first_name, last_name, and height of the patient with the greatest height.
+-- =====================================================
+
+select
+	first_name,
+    last_name,
+    height
+FROM
+	patients 
+WHERE
+	height = (
+    	select
+      		mAX(height)
+      	from
+      		patients
+    );
 
 
+-- =====================================================
+-- Show all columns for patients who have one of the following patient_ids: 1,45,534,879,1000
+-- =====================================================
+
+select
+	*
+FROM
+	patients 
+WHERE
+	patient_id IN (1,45,534,879,1000);
 
 
+-- =====================================================
+-- Show the total number of admissions
+-- =====================================================
+
+select
+	COUNT(*) AS total_admissions
+FROM
+	admissions;
 
 
+-- =====================================================
+-- Show all the columns from admissions where the patient was admitted and discharged on the same day.
+-- =====================================================
+
+select
+	*
+FROM
+	admissions
+WHERE
+	admission_date = discharge_date;
 
 
+-- =====================================================
+-- Show the patient id and the total number of admissions for patient_id 579.
+-- =====================================================
+
+select
+	patient_id,
+    COUNT(patient_id) AS total_admissions
+FROM
+	admissions
+WHERE
+	patient_id = 579;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+-- =====================================================
+-- Based on the cities that our patients live in, show unique cities that are in province_id 'NS'.
+-- =====================================================
 
 
 
