@@ -324,15 +324,40 @@ HAVING COUNT(*) > 1;
 -- Show the city and the total number of patients in the city. Order from most to least patients and then by city name ascending.
 -- =====================================================
 
+SELECT 
+    city,
+    COUNT(distinct patient_id) AS num_patients
+FROM
+	patients
+GROUP BY 
+   	city
+order by
+	num_patients DESC, city ASC;
+
+
+-- =====================================================
+-- Show first name, last name and role of every person that is either patient or doctor.
+-- =====================================================
+
+SELECT 
+    first_name, 
+    last_name, 
+    'Patient' AS role
+FROM 
+	patients
+UNION ALL
+SELECT 
+    first_name, 
+    last_name, 
+    'Doctor' AS role
+FROM 
+	doctors;
 
 
 
-
-
-
-
-
-
+-- =====================================================
+-- Show all allergies ordered by popularity. Remove NULL values from query.
+-- =====================================================
 
 
 
