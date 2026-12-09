@@ -235,6 +235,111 @@ having
 -- Show patient_id and first_name from patients where their first_name start and ends with 's' and is at least 6 characters long.
 -- =====================================================
 
+select
+	patient_id,
+    first_name
+FROM
+	patients
+WHERE
+	first_name LIKE "S%S"
+    AND
+	LEN(first_name) >= 6;
+
+
+-- =====================================================
+-- Show patient_id, first_name, last_name from patients whos diagnosis is 'Dementia'.
+-- =====================================================
+
+select
+	p.patient_id,
+    p.first_name,
+    p.last_name
+FROM
+	patients p
+JOIN admissions a ON p.patient_id = a.patient_id
+WHERE
+	a.diagnosis = "Dementia";
+
+
+-- =====================================================
+-- Display every patient's first_name. Order the list by the length of each name and then by alphabetically.
+-- =====================================================
+
+select 
+	first_name
+FROM 
+	patients
+ORDER BY 
+	LEN(first_name) ASC,first_name ASC;
+
+
+-- =====================================================
+-- Show the total amount of male patients and the total amount of female patients in the patients table. Display the two results in the same row.
+-- =====================================================
+
+-- Using SUM
+SELECT 
+    SUM(CASE WHEN gender = 'M' THEN 1 ELSE 0 END) AS male_count,
+    SUM(CASE WHEN gender = 'F' THEN 1 ELSE 0 END) AS female_count
+FROM patients;
+
+-- Using Count
+SELECT 
+    COUNT(CASE WHEN gender = 'M' THEN 1 END) AS male_count,
+    COUNT(CASE WHEN gender = 'F' THEN 1 END) AS female_count
+FROM patients;
+
+
+-- =====================================================
+-- Show first and last name, allergies from patients which have allergies to either 'Penicillin' or 'Morphine'. Show results ordered ascending by allergies then by first_name then by last_name.
+-- =====================================================
+
+select
+	first_name,
+    last_name,
+    allergies
+FROM 
+	patients
+where
+	allergies IN ('Penicillin','Morphine')
+ORDER BY
+	allergies, first_name, last_name;
+
+
+-- =====================================================
+-- Show patient_id, diagnosis from admissions. Find patients admitted multiple times for the same diagnosis.
+-- =====================================================
+
+SELECT 
+    patient_id,
+    diagnosis
+FROM admissions
+GROUP BY 
+    patient_id, 
+    diagnosis
+HAVING COUNT(*) > 1;
+
+
+-- =====================================================
+-- Show the city and the total number of patients in the city. Order from most to least patients and then by city name ascending.
+-- =====================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
